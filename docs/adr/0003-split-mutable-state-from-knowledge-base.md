@@ -1,8 +1,8 @@
-# Split Mutable User State from Santai Knowledge Base
+# Standalone Web App in Codebase (No Runtime Dependency on Santai Hub)
 
-Live collaborative state (`Bucket List` entries added by users, `Vote` counts, `Fork`s, and `community-geocoded` `Place`s) lives in the `Codebase` application store, personal `Tick`s live in browser localStorage, and curated seed `Place`s plus city transport reality rules live in Santai's `Knowledge Base`.
+Bucket List Traveller runs as a self-contained web application inside the Santai `Codebase` (`*.artifacts.sant.ai`): its UI, data persistence (`Bucket List`s, `Place`s, `Vote`s, `Fork`s, personal `Tick`s), itinerary/Cut-List engine, and in-app `Morning Check` execute inside the app itself rather than calling Santai Hub `Agent` or `Workflow` APIs at visitor request time.
 
 ## Considered Options
 
-- **Everything inside Santai Knowledge Base:** Keeps a single store, but makes concurrent public `Vote`s, per-user `Tick`s, and instant duplicate/geocoding checks clumsy or impossible without login.
-- **Hybrid split (chosen):** Lets the `Codebase` handle fast unauthenticated writes (`Vote`, `Tick`, `Fork`, automated `Add Place`) while Santai's `Knowledge Base` grounds the `Agent` and `Workflow` with verified seed data and city-specific transport constraints.
+- **Runtime coupling to Santai Agent and Workflow:** Requires visitor requests to route through Santai Hub's private/signed-in MCP tools and introduces latency and auth barriers for public users opening a shared itinerary link.
+- **Self-contained Codebase app with optional Santai Project companions (chosen):** Keeps the published `Codebase` fast, deterministic, and usable by any anonymous visitor or hackathon judge with zero login wall, while `santai/` specs can also populate companion Knowledge Base, Agent, and Workflow bases in the Santai Project.
