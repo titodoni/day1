@@ -9,7 +9,7 @@
 
 ## 1. Architecture (Standalone App in Santai Codebase)
 
-Santai Hub is the builder & hosting workspace (`Codebase` deployed to `*.artifacts.sant.ai`, synced with `titodoni/bucket-list-traveller`). The app itself runs **100% standalone** for end users with no login wall:
+Santai Hub is the builder & hosting workspace (`Codebase` deployed to `*.artifacts.sant.ai`, synced with `titodoni/day1`). The app itself runs **100% standalone** for end users with no login wall:
 
 1. **Data Layer (Inside the App)**
    - **Pre-verified Seed Dataset:** Compiled from `santai/knowledge-base/seed-candidates-unverified.json` (after running `scripts/geocode_places.py` and verifying `closedDays` + sourced `Cost Band`s) plus city transport rules from `santai/knowledge-base/city-transport-rules.md`.
@@ -32,11 +32,11 @@ Santai Hub is the builder & hosting workspace (`Codebase` deployed to `*.artifac
 
 ### Phase 0 — Prep Before Kiroween & Santai Credits (1–4 Dec, short pockets)
 - Verify 12–15 `Place`s per seed city using `scripts/geocode_places.py` (Nominatim) + manual check for `closedDays` and sourced `Cost Band`s.
-- Keep docs and specs synced in `titodoni/bucket-list-traveller` so Santai Codebase can pull directly.
+- Keep docs and specs synced in `titodoni/day1` so Santai Codebase can pull directly.
 - **Zero app coding** until Kiroween is submitted on 5 Dec 05:00 WIB.
 
 ### Phase 1 — Santai Codebase Import & Seed Verification (5 Dec)
-- Import `titodoni/bucket-list-traveller` into a Santai `Codebase`.
+- Import `titodoni/day1` into a Santai `Codebase`.
 - Run `scripts/geocode_places.py` to generate verified coordinates (`seed-places.json`) and verify `closedDays` / sourced `Cost Band`s.
 - Scaffold the standalone web app and implement the deterministic planner + `Cut List` engine with unit tests covering the 5 test cases in `santai/agent-system-prompt.md`.
 
